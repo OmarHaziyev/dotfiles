@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/cliphist-thumbs"
+mkdir -p "$cache_dir"
+
+mapfile -t entries < <(cliphist list)
+
+# prune cached thumbnails for entries no longer in history
+current_ids=$(printf '%s\n' "${entries[@]}" | cut -f1)
+for f in "$cache_dir"/*.img; do
+    [ -e "$f" ] || continue
+    fid="$(basename "$f" .img)"
+    grep -qx "$fid" <<< "$current_ids" || rm -f "$f"
+done
+
+sel_index=$(
+    for line in "${entries[@]}"; do
+        id="${line%%$'\t'*}"
+        rest="${line#*$'\t'}"
+        if [[ "$rest" == *"binary data"* ]]; then
+            thumb="$cache_dir/$id.img"
+            [ -s "$thumb" ] || printf '%s' "$line" | cliphist decode > "$thumb" 2>/dev/null
+            printf '\x00icon\x1f%s\n' "$thumb"   # blank text, icon only
+        else
+            printf '%s\n' "$rest"
+        fi
+    done | rofi -dmenu -show-icons -format i -p 'Clipboard' \
+        -theme-str 'element-icon { size: 40px; }'
+)
+
+[ -z "${sel_index:-}" ] && exit 0
+
+printf '%s' "${entries[$sel_index]}" | cliphist decode | wl-copy
+sleep 0.1
+ydotool key 29:1 47:1 47:0 29:0

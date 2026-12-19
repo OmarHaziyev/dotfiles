@@ -1,0 +1,27 @@
+/* matugen-generated — Discord/Vencord QuickCSS */
+:root {
+    --background-primary: #0e1415 !important;
+    --background-secondary: #0e1415 !important;
+    --background-secondary-alt: #0e1415 !important;
+    --background-tertiary: #0e1415 !important;
+    --background-floating: #0e1415 !important;
+    --background-mobile-primary: #0e1415 !important;
+    --background-mobile-secondary: #0e1415 !important;
+
+    --channeltextarea-background: #0e1415 !important;
+
+    --text-normal: #dde4e3 !important;
+    --text-muted: #899393 !important;
+    --header-primary: #dde4e3 !important;
+    --header-secondary: #899393 !important;
+
+    --interactive-normal: #dde4e3 !important;
+    --interactive-hover: #dde4e3 !important;
+    --interactive-active: #80d4d7 !important;
+
+    --brand-experiment: #80d4d7 !important;
+    --brand-experiment-560: #80d4d7 !important;
+
+    --scrollbar-thin-thumb: #899393 !important;
+    --scrollbar-auto-thumb: #899393 !important;
+}

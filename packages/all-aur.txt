@@ -1,0 +1,7 @@
+google-chrome
+hyprmod
+notepad++
+rofi-bluetooth-git
+spicetify-cli
+vencord-installer-bin
+waybar-git

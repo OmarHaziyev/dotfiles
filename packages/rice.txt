@@ -1,0 +1,54 @@
+# desktop
+hyprland
+hypridle
+hyprlock
+hyprmod
+waybar-git
+rofi
+rofi-bluetooth-git
+rofimoji
+swaync
+swayosd
+wlogout
+awww
+matugen
+# helpers the scripts and keybinds call
+imagemagick
+jq
+playerctl
+libnotify
+cliphist
+wl-clipboard
+wtype
+ydotool
+grim
+slurp
+swappy
+wireplumber
+networkmanager
+bluez-utils
+# apps
+kitty
+alacritty
+nautilus
+zen-browser-bin
+gnome-calculator
+neovim
+cava
+btop
+fastfetch
+spotify-launcher
+spicetify-cli
+# shell, fonts, theme
+zsh
+zsh-theme-powerlevel10k
+ttf-jetbrains-mono-nerd
+ttf-iosevka-nerd
+ttf-meslo-nerd
+otf-font-awesome
+noto-fonts
+noto-fonts-emoji
+inter-font
+breeze-gtk
+breeze-icons
+github-cli

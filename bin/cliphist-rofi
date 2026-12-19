@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+if [ -z "$ROFI_RETV" ] || [ "$ROFI_RETV" = "0" ]; then
+  cliphist list
+  exit 0
+fi
+
+if [ "$ROFI_RETV" = "1" ]; then
+  cliphist decode <<<"$1" | wl-copy
+  sleep 0.05
+  ydotool key 29:1 47:1 47:0 29:0
+fi
